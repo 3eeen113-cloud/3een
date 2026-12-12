@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عين | 3een — شموع فاخرة، فواحات، وإكسسوارات</title>
+    <meta name="description" content="براند عين | 3een - عالم الشموع المعطرة الفاخرة، الفواحات، والإكسسوارات الرجالية والحريمية وصفقات الشركات." />
+
+    <!-- Google Fonts: Cairo & Amiri for Arabic elegance, Playfair Display for English luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            cream: '#FAF7F2',
+                            beige: '#F2EBE0',
+                            sand: '#E4D8C5',
+                            gold: '#C5A059',
+                            goldLight: '#DFC386',
+                            goldDark: '#9E7B36',
+                            dark: '#1F1B18',
+                            muted: '#6E655E'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        playfair: ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        'luxury': '0 10px 40px -10px rgba(197, 160, 89, 0.18)',
+                        'card': '0 4px 24px -4px rgba(31, 27, 24, 0.06)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF7F2;
+            color: #1F1B18;
+            overflow-x: hidden;
+        }
+
+        /* Gold Shimmer Text & Gradient Utilities */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #9E7B36 0%, #D4AF37 50%, #9E7B36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC386 50%, #B38D44 100%);
+        }
+
+        .gold-gradient-bg:hover {
+            background: linear-gradient(135deg, #B38D44 0%, #C5A059 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2EBE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 9999px;
+        }
+
+        /* Subtle Logo Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Modal & Drawer transitions */
+        .fade-enter {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- CONFIGURATION & DATA SCRIPT (EASY TO EDIT FOR OWNER BEFORE GITHUB)    -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ====================================================================
+         * إعدادات البراند الأساسية (يمكنك تعديلها هنا بسهولة أو من لوحة الأونر)
+         * ====================================================================
+         */
+        const DEFAULT_CONFIG = {
+            brandNameAr: "عين",
+            brandNameEn: "3een",
+            slogan: "عين من العين للعين",
+            whatsappNumber: "201103380849",
+            instagramUrl: "https://www.instagram.com/3een_qq?dmpr=NWZheGhzamdsc24y&utm_source=qr",
+            tiktokUrl: "https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9C9cwxERmbZ",
+            instapayHandle: "201021293427",
+            ewalletNumber: "201021293427",
+            shippingRates: {
+                cairo: 65,
+                giza: 75
+            },
+            ownerPin: "1912008",
+            promoCodes: [
+                { code: "3EEN10", discountPercent: 10 },
+                { code: "WELCOME15", discountPercent: 15 }
+            ]
+        };
+
+        /**
+         * ====================================================================
+         * منتجات الفروع الأربعة — يمكنك تعديل (name, price, image) هنا أو من لوحة الأونر
+         * ====================================================================
+         */
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "c1",
+                category: "candles",
+                categoryName: "فرع الشمع",
+                name: "شمعة عين الملكية — عود وفانيليا",
+                price: 380,
+                image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=85",
+                description: "شمعة صويا طبيعية 100% بفتيل خشبي يصدر صوت طقطقة هادئ ومريح للأعصاب، مصبوبة يدوياً في إناء زجاجي فاخر بلمسة ذهبية تدوم لأكثر من 45 ساعة.",
+                scents: ["عود ملكي وفانيليا", "مسك أبيض وعنبر", "لافندر وخشب الصندل", "ياسمين دمشقي"],
+                colors: ["أبيض لؤلؤي", "بيج رملي", "أسود مطفي بذهبي"]
+            },
+            {
+                id: "c2",
+                category: "candles",
+                categoryName: "فرع الشمع",
+                name: "شمعة السكينة — عنبر ومسك",
+                price: 320,
+                image: "https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=800&q=85",
+                description: "تصميم أنيق يضفي دفئاً وفخامة على ديكور منزلك مع فوحان عالي وثبات يدوم طويلاً حتى بعد إطفاء الشمعة.",
+                scents: ["عنبر دافئ", "فانيليا مدغشقر", "قهوة محمصة وكراميل"],
+                colors: ["كريمي", "ذهبي شفاف"]
+            },
+            {
+                id: "d1",
+                category: "diffusers",
+                categoryName: "فرع الفواحات",
+                name: "فواحة عين الفاخرة بأعواد القصب",
+                price: 450,
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85",
+                description: "فواحة عطرية بتركيز زيوت فرنسية نقية تأتي مع 6 أعواد قصب سوداء لتوزيع العطر بشكل مستمر ومتوازن في الغرفة لمدة تصل إلى 60 يوماً.",
+                scents: ["باودر ومسك", "عود أصفهاني", "حمضيات وبرغموت", "ورد طائفي"],
+                colors: ["زجاج شفاف وغطاء ذهبي", "بيج سيراميك"]
+            },
+            {
+                id: "d2",
+                category: "diffusers",
+                categoryName: "فرع الفواحات",
+                name: "معطر الجو والمفروشات — توقيع عين",
+                price: 260,
+                image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=85",
+                description: "رذاذ عطري مركز للمفروشات والستائر والملابس بتركيبة آمنة لا تترك أثراً وتمنح انتعاشاً فورياً يدوم طوال اليوم.",
+                scents: ["نسيم الصباح", "مسك الرمان", "خشب الأرز"],
+                colors: ["عبوة بيضاء بذهبي"]
+            },
+            {
+                id: "m1",
+                category: "men",
+                categoryName: "إكسسوارات رجالي",
+                name: "إسورة رجالي جلد طبيعي بقفل ستانلس",
+                price: 290,
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85",
+                description: "إسورة رجالية أنيقة مصنوعة من الجلد الطبيعي المضفر مع قفل مغناطيسي مقاوم للصدأ وتغير اللون، محفور عليها شعار عين.",
+                scents: ["بدون رائحة (إكسسوار)"],
+                colors: ["أسود × ذهبي", "بني هافان × فضي", "أسود × أسود مطفي"]
+            },
+            {
+                id: "m2",
+                category: "men",
+                categoryName: "إكسسوارات رجالي",
+                name: "خاتم عين الفضي بتفاصيل شرقية",
+                price: 340,
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85",
+                description: "خاتم رجالي فخم مصنوع من الستانلس ستيل عالي النقاء 316L مقاوم للخدش والماء بتصميم عصري يجمع بين القوة والأناقة.",
+                scents: ["بدون رائحة (إكسسوار)"],
+                colors: ["فضي", "ذهبي عتيق"]
+            },
+            {
+                id: "w1",
+                category: "women",
+                categoryName: "إكسسوارات حريمي",
+                name: "سلسلة عين الذهبية المرصعة بالزيركون",
+                price: 360,
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85",
+                description: "عقد نسائي رقيق بتعليقة مستوحاة من شعار عين مطلي بماء الذهب عيار 18 ومقاوم للصدأ، يأتي داخل علبة إهداء فاخرة.",
+                scents: ["بدون رائحة (إكسسوار)"],
+                colors: ["ذهبي", "روز جولد", "فضي"]
+            },
+            {
+                id: "w2",
+                category: "women",
+                categoryName: "إكسسوارات حريمي",
+                name: "طقم أساور حريمي ناعم — مجموعة النور",
+                price: 310,
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",
+                description: "إسورة نسائية بتصميم انسيابي ناعم تناسب الإطلالات اليومية والمناسبات الخاصة، ثابتة اللون وخفيفة على المعصم.",
+                scents: ["بدون رائحة (إكسسوار)"],
+                colors: ["ذهبي لامع", "لؤلؤي × ذهبي"]
+            }
+        ];
+
+        /**
+         * ====================================================================
+         * منتجات صفقات الشركات (بدون أسعار — مربوطة بالواتساب مباشرة)
+         * ====================================================================
+         */
+        const DEFAULT_CORPORATE_DEALS = [
+            {
+                id: "corp1",
+                title: "بوكس هدايا الشركات VIP (شمعة + فواحة)",
+                subtitle: "تغليف فاخر مع إمكانية طباعة شعار شركتك",
+                image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85"
+            },
+            {
+                id: "corp2",
+                title: "توزيعات الفنادق والمؤتمرات والفعاليات",
+                subtitle: "شموع ميني مخصصة بالروائح المختارة",
+                image: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=85"
+            },
+            {
+                id: "corp3",
+                title: "باقات هدايا الموظفين والأعياد السنوية",
+                subtitle: "تشكيلة متنوعة من الإكسسوارات والعطور",
+                image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=85"
+            },
+            {
+                id: "corp4",
+                title: "تصنيع خاص باسم وهوية شركتك (Private Label)",
+                subtitle: "كميات مرنة وأسعار خاصة للتعاقدات",
+                image: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?auto=format&fit=crop&w=800&q=85"
+            }
+        ];
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- TOP ANNOUNCEMENT BAR                                                  -->
+    <!-- ===================================================================== -->
+    <div class="bg-brand-dark text-brand-beige text-xs sm:text-sm py-2.5 px-4 text-center border-b border-brand-gold/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4">
+            <span class="text-brand-goldLight font-semibold">✦ عين | 3een</span>
+            <span>الشحن متاح حالياً داخل <strong>القاهرة والجيزة فقط</strong></span>
+            <span class="hidden sm:inline text-brand-gold">|</span>
+            <span>تأكيد الأوردر بـ <strong>50%</strong> والباقي عند المعاينة والاستلام</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HEADER & BRAND LOGO                                                   -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-sand shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-brand-dark hover:bg-brand-beige transition" aria-label="القائمة">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-dark flex items-center justify-center p-1.5 shadow-md border border-brand-gold/50 group-hover:scale-105 transition">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="eyeGold" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#DFC386"/>
+                                    <stop offset="50%" stop-color="#C5A059"/>
+                                    <stop offset="100%" stop-color="#9E7B36"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M68 24C68 17 58 14 50 18C41 22 39 33 47 39C52 43 58 43 53 46C38 52 28 66 32 82C33 85 36 84 38 81C48 66 74 61 90 73" stroke="url(#eyeGold)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M35 77C49 62 75 61 91 75" stroke="url(#eyeGold)" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M46 69L44 63M55 65L54 59M64 64L65 58M73 66L75 60M82 70L85 65" stroke="url(#eyeGold)" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M53 73C51 81 58 88 66 86C72 84 74 77 69 73C65 70 59 73 61 78" stroke="url(#eyeGold)" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M43 85C56 93 74 91 87 80" stroke="url(#eyeGold)" stroke-width="3.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-amiri text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">عين</span>
+                            <span class="text-brand-gold font-light">|</span>
+                            <span class="font-playfair text-xl sm:text-2xl font-bold gold-gradient-text tracking-wider">3een</span>
+                        </div>
+                        <span class="text-[11px] sm:text-xs text-brand-goldDark font-semibold tracking-wide">عين من العين للعين</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+                    <a href="#products-section" onclick="filterCategory('all')" class="text-brand-dark hover:text-brand-gold transition py-2">الرئيسية</a>
+                    <a href="#products-section" onclick="filterCategory('candles')" class="text-brand-dark hover:text-brand-gold transition py-2">فرع الشمع</a>
+                    <a href="#products-section" onclick="filterCategory('diffusers')" class="text-brand-dark hover:text-brand-gold transition py-2">فرع الفواحات</a>
+                    <a href="#products-section" onclick="filterCategory('men')" class="text-brand-dark hover:text-brand-gold transition py-2">إكسسوارات رجالي</a>
+                    <a href="#products-section" onclick="filterCategory('women')" class="text-brand-dark hover:text-brand-gold transition py-2">إكسسوارات حريمي</a>
+                    <a href="#corporate-section" class="text-brand-goldDark hover:text-brand-gold transition py-2 flex items-center gap-1">
+                        <i class="fa-solid fa-briefcase text-xs"></i> صفقات الشركات
+                    </a>
+                    <a href="#contact-section" class="text-brand-dark hover:text-brand-gold transition py-2">تواصل معنا</a>
+                </nav>
+
+                <!-- Right Actions: Cart Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-brand-beige hover:bg-brand-sand/70 text-brand-dark px-3.5 py-2.5 rounded-full transition border border-brand-gold/30 shadow-sm">
+                        <i class="fa-solid fa-bag-shopping text-brand-goldDark text-lg"></i>
+                        <span class="hidden sm:inline text-sm font-bold">السلة</span>
+                        <span id="cart-badge" class="bg-brand-dark text-brand-goldLight text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand-sand px-4 py-4 space-y-2 shadow-lg">
+            <a href="#products-section" onclick="filterCategory('all'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-brand-beige font-semibold">جميع المنتجات</a>
+            <a href="#products-section" onclick="filterCategory('candles'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-brand-beige font-semibold">🕯️ فرع الشمع</a>
+            <a href="#products-section" onclick="filterCategory('diffusers'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-brand-beige font-semibold">🌿 فرع الفواحات</a>
+            <a href="#products-section" onclick="filterCategory('men'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-brand-beige font-semibold">⌚ إكسسوارات رجالي</a>
+            <a href="#products-section" onclick="filterCategory('women'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-brand-beige font-semibold">✨ إكسسوارات حريمي</a>
+            <a href="#corporate-section" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-brand-beige/70 text-brand-goldDark font-bold">🤝 صفقات الشركات</a>
+            <a href="#contact-section" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-brand-beige font-semibold">📞 كونتاكت أص (تواصل معنا)</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white via-brand-cream to-brand-beige/60 py-14 sm:py-24 border-b border-brand-sand/60">
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-gold/40 shadow-sm text-xs sm:text-sm font-semibold text-brand-goldDark">
+                        <span>✨</span>
+                        <span>هوية مصرية بلمسة عالمية فاخرة</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight">
+                        اكتشف عالم الفخامة مع
+                        <span class="block mt-2 font-amiri gold-gradient-text">عين | 3een</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نبتكر لك تفاصيل تلامس الحواس؛ من الشموع المعطرة المصبوبة بعناية، والفواحات التي تملأ أركانك بالسكينة، إلى أرقى الإكسسوارات الرجالية والحريمية وصفقات الشركات الخاصة.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products-section" class="gold-gradient-bg text-white font-bold px-8 py-4 rounded-2xl shadow-luxury transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <span>تصفح الفروع والمنتجات</span>
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </a>
+                        <a href="#corporate-section" class="bg-white hover:bg-brand-beige text-brand-dark border border-brand-gold/50 font-bold px-7 py-4 rounded-2xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-handshake text-brand-goldDark"></i>
+                            <span>صفقات الشركات</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-6 border-t border-brand-sand/80 max-w-lg mx-auto lg:mx-0 text-center">
+                        <div class="bg-white/70 p-3 rounded-2xl border border-brand-sand/50">
+                            <p class="text-brand-goldDark font-bold text-sm sm:text-base">القاهرة والجيزة</p>
+                            <p class="text-[11px] sm:text-xs text-brand-muted">توصيل سريع وآمن</p>
+                        </div>
+                        <div class="bg-white/70 p-3 rounded-2xl border border-brand-sand/50">
+                            <p class="text-brand-goldDark font-bold text-sm sm:text-base">50% عربون</p>
+                            <p class="text-[11px] sm:text-xs text-brand-muted">والباقي عند المعاينة</p>
+                        </div>
+                        <div class="bg-white/70 p-3 rounded-2xl border border-brand-sand/50">
+                            <p class="text-brand-goldDark font-bold text-sm sm:text-base">تغليف ملكي</p>
+                            <p class="text-[11px] sm:text-xs text-brand-muted">مثالي للإهداء</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white p-4 sm:p-6 rounded-3xl shadow-luxury border border-brand-gold/30 max-w-md mx-auto">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-brand-beige relative">
+                            <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=900&q=85"
+                                 alt="شموع وفواحات عين الفاخرة"
+                                 class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                                <span class="text-brand-goldLight text-xs font-bold tracking-widest uppercase">3een Signature Collection</span>
+                                <h3 class="text-xl font-bold mt-1">تشكيلة عين الحصرية</h3>
+                                <p class="text-xs text-brand-beige/90 mt-1">شمع • فواحات • إكسسوارات رجالي وحريمي</p>
+                            </div>
+                        </div>
+                        <div class="animate-float absolute -bottom-5 -left-4 bg-white px-5 py-3 rounded-2xl shadow-lg border border-brand-gold/40 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-beige flex items-center justify-center text-brand-goldDark font-amiri text-2xl font-bold">ع</div>
+                            <div>
+                                <p class="text-xs font-bold text-brand-dark">جودة مضمونة 100%</p>
+                                <p class="text-[11px] text-brand-muted">معاينة كاملة قبل الاستلام</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BRANCHES & PRODUCTS SECTION                                           -->
+    <!-- ===================================================================== -->
+    <section id="products-section" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-brand-goldDark font-bold text-xs tracking-widest uppercase">فروع متجر عين</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">اختر الفرع المناسب لذوقك</h2>
+            <p class="text-brand-muted text-sm sm:text-base mt-3">اضغط على أي منتج لعرض التفاصيل الكاملة واختيار الرائحة، اللون، والعدد المناسب لك.</p>
+        </div>
+
+        <!-- Branch Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-5 py-3 rounded-2xl text-sm font-bold transition shadow-sm border border-brand-gold/30 bg-brand-dark text-white">
+                الكل
+            </button>
+            <button onclick="filterCategory('candles')" data-cat="candles" class="cat-btn px-5 py-3 rounded-2xl text-sm font-bold transition bg-white hover:bg-brand-beige text-brand-dark border border-brand-sand">
+                🕯️ فرع الشمع
+            </button>
+            <button onclick="filterCategory('diffusers')" data-cat="diffusers" class="cat-btn px-5 py-3 rounded-2xl text-sm font-bold transition bg-white hover:bg-brand-beige text-brand-dark border border-brand-sand">
+                🌿 فرع الفواحات
+            </button>
+            <button onclick="filterCategory('men')" data-cat="men" class="cat-btn px-5 py-3 rounded-2xl text-sm font-bold transition bg-white hover:bg-brand-beige text-brand-dark border border-brand-sand">
+                ⌚ إكسسوارات رجالي
+            </button>
+            <button onclick="filterCategory('women')" data-cat="women" class="cat-btn px-5 py-3 rounded-2xl text-sm font-bold transition bg-white hover:bg-brand-beige text-brand-dark border border-brand-sand">
+                ✨ إكسسوارات حريمي
+            </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CORPORATE DEALS SECTION                                               -->
+    <!-- ===================================================================== -->
+    <section id="corporate-section" class="py-16 sm:py-24 bg-gradient-to-b from-brand-beige/70 to-white border-y border-brand-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-gold/15 text-brand-goldDark text-xs font-bold mb-3">B2B & CORPORATE GIFTS</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark">صفقات الشركات والهدايا المؤسسية</h2>
+                    <p class="text-brand-muted text-sm sm:text-base mt-2 max-w-2xl">
+                        نقدم باقات مخصصة للشركات، الفنادق، والمناسبات الكبرى مع إمكانية طباعة شعار شركتك. تواصل معنا مباشرة للحصول على عرض سعر خاص.
+                    </p>
+                </div>
+                <a href="javascript:void(0)" onclick="inquireCorporate('استفسار عام عن صفقات الشركات')" class="inline-flex items-center justify-center gap-2 bg-brand-dark hover:bg-brand-goldDark text-white font-bold px-6 py-3.5 rounded-2xl transition shadow-md shrink-0">
+                    <i class="fa-brands fa-whatsapp text-lg text-green-400"></i>
+                    <span>تواصل مع قسم الشركات</span>
+                </a>
+            </div>
+
+            <div id="corporate-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CONTACT US & SOCIAL MEDIA SECTION                                     -->
+    <!-- ===================================================================== -->
+    <section id="contact-section" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-luxury border border-brand-gold/30 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-5 bg-brand-dark text-white p-8 sm:p-12 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-brand-goldLight text-xs font-bold tracking-widest uppercase">CONTACT US</span>
+                        <h2 class="text-3xl font-extrabold">تواصل مع <span class="text-brand-goldLight font-amiri">عين | 3een</span></h2>
+                        <p class="text-brand-beige/80 text-sm leading-relaxed">
+                            فريق خدمة العملاء جاهز للرد على استفساراتكم ومساعدتكم في اختيار الروائح والإكسسوارات الأنسب لكم.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 my-8">
+                        <a id="contact-wa-link" href="https://wa.me/201103380849" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-[#25D366]/20 text-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.182-1.359a9.927 9.927 0 0 0 4.849 1.264h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.918 9.918 9.918 0 0 0 12.031 2zm5.818 14.274c-.245.69-1.425 1.319-1.976 1.402-.505.076-1.145.108-1.847-.115-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.241-5.017-4.437-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.715.809 2009.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-brand-beige/70">واتساب وتأكيد الأوردرات</p>
+                                <p id="display-wa-number" class="font-bold text-sm tracking-wider" dir="ltr">+20 110 338 0849</p>
+                            </div>
+                        </a>
+
+                        <a id="contact-ig-link" href="https://www.instagram.com/3een_qq?dmpr=NWZheGhzamdsc24y&utm_source=qr" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-brand-beige/70">تابعنا على إنستجرام</p>
+                                <p class="font-bold text-sm" dir="ltr">@3een_qq</p>
+                            </div>
+                        </a>
+
+                        <a id="contact-tt-link" href="https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9C9cwxERmbZ" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-black border border-white/20 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-brand-beige/70">شاهد فيديوهاتنا على تيك توك</p>
+                                <p class="font-bold text-sm" dir="ltr">@3een.q</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="text-xs text-brand-beige/60 border-t border-white/10 pt-4">
+                        <i class="fa-solid fa-location-dot text-brand-goldLight ml-1"></i>
+                        نطاق التوصيل: القاهرة والجيزة فقط
+                    </div>
+                </div>
+
+                <!-- Quick Message Form -->
+                <div class="lg:col-span-7 p-8 sm:p-12 bg-brand-cream/40">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-2">أرسل لنا رسالة مباشرة</h3>
+                    <p class="text-sm text-brand-muted mb-6">اكتب استفسارك وسيتم تحويلك مباشرة لمحادثة واتساب الخاصة بالبراند.</p>
+
+                    <form onsubmit="sendQuickContact(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-brand-dark mb-1.5">الاسم بالكامل</label>
+                                <input type="text" id="contact-name" required placeholder="اكتب اسمك هنا" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-sand focus:border-brand-gold focus:outline-none text-sm" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-dark mb-1.5">رقم الهاتف</label>
+                                <input type="tel" id="contact-phone" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-sand focus:border-brand-gold focus:outline-none text-sm" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-dark mb-1.5">رسالتك أو استفسارك</label>
+                            <textarea id="contact-msg" rows="4" required placeholder="كيف يمكننا مساعدتك اليوم؟" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-sand focus:border-brand-gold focus:outline-none text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="gold-gradient-bg text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>إرسال عبر واتساب</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER & STORE POLICY                                                 -->
+    <!-- ===================================================================== -->
+    <footer class="bg-brand-dark text-brand-beige pt-16 pb-8 border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span class="font-amiri text-3xl font-bold text-white">عين</span>
+                            <span class="text-brand-gold">|</span>
+                            <span class="font-playfair text-2xl font-bold text-brand-goldLight">3een</span>
+                        </div>
+                        <span class="text-xs text-brand-goldLight font-semibold mt-0.5">عين من العين للعين</span>
+                    </div>
+                    <p class="text-sm text-brand-beige/75 leading-relaxed">
+                        علامة مصرية متخصصة في صناعة الشموع المعطرة الفاخرة، الفواحات المنزلية، والإكسسوارات العصرية للرجال والنساء بهوية تجمع بين الأصالة والرقي.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a id="footer-wa" href="https://wa.me/201103380849" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-11 h-11 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-white flex items-center justify-center transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.182-1.359a9.927 9.927 0 0 0 4.849 1.264h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.918 9.918 9.918 0 0 0 12.031 2zm5.818 14.274c-.245.69-1.425 1.319-1.976 1.402-.505.076-1.145.108-1.847-.115-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.241-5.017-4.437-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.715.809 2.009.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/></svg>
+                        </a>
+                        <a id="footer-ig" href="https://www.instagram.com/3een_qq?dmpr=NWZheGhzamdsc24y&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white hover:opacity-90 flex items-center justify-center transition shadow">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a id="footer-tt" href="https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9C9cwxERmbZ" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-11 h-11 rounded-full bg-black border border-white/25 hover:border-brand-gold text-white flex items-center justify-center transition shadow">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">فروع المتجر</h4>
+                    <ul class="space-y-2.5 text-sm text-brand-beige/75">
+                        <li><a href="#products-section" onclick="filterCategory('candles')" class="hover:text-brand-goldLight transition">• فرع الشمع الفاخر</a></li>
+                        <li><a href="#products-section" onclick="filterCategory('diffusers')" class="hover:text-brand-goldLight transition">• فرع الفواحات العطرية</a></li>
+                        <li><a href="#products-section" onclick="filterCategory('men')" class="hover:text-brand-goldLight transition">• فرع الإكسسوارات الرجالي</a></li>
+                        <li><a href="#products-section" onclick="filterCategory('women')" class="hover:text-brand-goldLight transition">• فرع الإكسسوارات الحريمي</a></li>
+                        <li><a href="#corporate-section" class="hover:text-brand-goldLight transition">• صفقات الشركات والهدايا</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-base mb-4">السياسات والخدمة</h4>
+                    <button onclick="openPolicyModal()" class="w-full text-right bg-white/5 hover:bg-white/10 border border-brand-gold/40 p-4 rounded-2xl transition flex items-center justify-between group">
+                        <div>
+                            <p class="font-bold text-brand-goldLight text-sm">سياسة المتجر والشحن والدفع (Policy)</p>
+                            <p class="text-xs text-brand-beige/70 mt-0.5">اضغط لقراءة شروط الدفع 50% والمعاينة والاسترجاع</p>
+                        </div>
+                        <i class="fa-solid fa-file-shield text-brand-goldLight group-hover:scale-110 transition"></i>
+                    </button>
+
+                    <!-- Discreet Owner Admin Button -->
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="openOwnerLogin()" class="text-xs text-brand-beige/60 hover:text-brand-goldLight transition flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                            <i class="fa-solid fa-sliders text-[11px]"></i>
+                            <span>لوحة تحكم الأونر (إضافة منتجات وصور)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-beige/70">
+                <p>© <span id="year-span"></span> جميع الحقوق محفوظة لبراند <strong class="text-white">عين | 3een</strong> — عين من العين للعين.</p>
+                <p class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-brand-goldLight font-semibold tracking-wide">
+                    Developed by <span class="text-white font-bold">Youssef Saeed</span> | ديفليوب باي يوسف سعيد
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: PRODUCT DETAILS PAGE MODAL                                   -->
+    <!-- ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-brand-gold/40 fade-enter my-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="bg-brand-beige relative aspect-square md:aspect-auto">
+                    <img id="modal-prod-img" src="" alt="" class="w-full h-full object-cover" />
+                    <span id="modal-prod-cat" class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3.5 py-1 rounded-full text-xs font-bold text-brand-goldDark shadow-sm"></span>
+                </div>
+
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 id="modal-prod-name" class="text-2xl font-extrabold text-brand-dark"></h3>
+                            <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-brand-beige hover:bg-brand-sand flex items-center justify-center text-brand-dark transition shrink-0">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <p id="modal-prod-price" class="text-2xl font-extrabold text-brand-goldDark mt-2"></p>
+
+                        <div class="mt-4 pt-4 border-t border-brand-sand/70">
+                            <h4 class="text-xs font-bold text-brand-muted uppercase mb-1">الوصف:</h4>
+                            <p id="modal-prod-desc" class="text-sm text-brand-dark/85 leading-relaxed"></p>
+                        </div>
+
+                        <div id="modal-scent-wrapper" class="mt-4">
+                            <label class="block text-xs font-bold text-brand-dark mb-2">اختر الرائحة:</label>
+                            <div id="modal-scents-list" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold text-brand-dark mb-2">اختر اللون:</label>
+                            <div id="modal-colors-list" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between bg-brand-cream p-3 rounded-2xl border border-brand-sand">
+                            <span class="text-sm font-bold text-brand-dark">العدد:</span>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-xl bg-white border border-brand-sand hover:border-brand-gold font-bold flex items-center justify-center">-</button>
+                                <span id="modal-qty-val" class="font-extrabold text-base w-6 text-center">1</span>
+                                <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-xl bg-white border border-brand-sand hover:border-brand-gold font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="confirmAddToCartFromModal()" class="w-full gold-gradient-bg text-white font-bold py-4 rounded-2xl shadow-luxury transition flex items-center justify-center gap-2 text-base">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>أضف إلى السلة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER: SHOPPING CART & CHECKOUT                                      -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-brand-dark/60 backdrop-blur-sm flex justify-end">
+        <div class="bg-white w-full max-w-lg h-full flex flex-col shadow-2xl border-r border-brand-gold/30 overflow-hidden">
+            <div class="p-5 bg-brand-cream border-b border-brand-sand flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-brand-goldDark text-xl"></i>
+                    <h3 class="text-lg font-extrabold text-brand-dark">سلة المشتريات وتأكيد الأوردر</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-white border border-brand-sand flex items-center justify-center hover:bg-brand-beige">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <div id="cart-items-container" class="space-y-3"></div>
+
+                <div id="checkout-section" class="hidden space-y-5 pt-4 border-t border-brand-sand">
+                    <!-- 1. Discount Code Box -->
+                    <div class="bg-brand-cream p-4 rounded-2xl border border-brand-gold/40">
+                        <label class="block text-xs font-bold text-brand-dark mb-2">
+                            <i class="fa-solid fa-tag text-brand-goldDark ml-1"></i> هل لديك كود خصم؟ (يُستخدم مرة واحدة فقط)
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="promo-input" placeholder="أدخل كود الخصم هنا" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-brand-sand text-sm uppercase focus:border-brand-gold focus:outline-none" />
+                            <button type="button" onclick="applyPromoCode()" class="bg-brand-dark hover:bg-brand-goldDark text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">تطبيق</button>
+                        </div>
+                        <p id="promo-feedback" class="text-xs mt-2 hidden"></p>
+                    </div>
+
+                    <!-- 2. Customer & Delivery Details -->
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-extrabold text-brand-dark flex items-center gap-2">
+                            <i class="fa-solid fa-truck-fast text-brand-goldDark"></i>
+                            <span>بيانات الشحن (القاهرة والجيزة فقط)</span>
+                        </h4>
+
+                        <input type="text" id="cust-name" placeholder="الاسم بالكامل *" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream/60 border border-brand-sand text-sm focus:border-brand-gold focus:outline-none" />
+                        <input type="tel" id="cust-phone" placeholder="رقم الموبايل (واتساب) *" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream/60 border border-brand-sand text-sm focus:border-brand-gold focus:outline-none" />
+
+                        <div>
+                            <label class="block text-xs font-bold text-brand-muted mb-1">اختر المحافظة (الشحن متاح للقاهرة والجيزة فقط):</label>
+                            <select id="cust-gov" onchange="updateCartTotals()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-brand-gold/50 text-sm font-bold text-brand-dark focus:outline-none">
+                                <option value="cairo">القاهرة (Cairo)</option>
+                                <option value="giza">الجيزة (Giza)</option>
+                            </select>
+                        </div>
+
+                        <textarea id="cust-address" rows="2" placeholder="العنوان بالتفصيل (المنطقة، الشارع، رقم العقار، الشقة) *" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream/60 border border-brand-sand text-sm focus:border-brand-gold focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- 3. Payment Method -->
+                    <div class="space-y-2.5">
+                        <h4 class="text-sm font-extrabold text-brand-dark flex items-center gap-2">
+                            <i class="fa-solid fa-wallet text-brand-goldDark"></i>
+                            <span>طريقة دفع عربون التأكيد (50%)</span>
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment_method" value="إنستا باي (InstaPay)" checked onchange="updatePaymentInfoDisplay()" class="peer hidden" />
+                                <div class="p-3 rounded-xl border-2 border-brand-sand peer-checked:border-brand-gold peer-checked:bg-brand-beige/60 text-center transition">
+                                    <p class="font-extrabold text-xs sm:text-sm text-brand-dark">إنستا باي</p>
+                                    <p class="text-[11px] text-brand-muted">InstaPay</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment_method" value="محفظة إلكترونية (E-Wallet)" onchange="updatePaymentInfoDisplay()" class="peer hidden" />
+                                <div class="p-3 rounded-xl border-2 border-brand-sand peer-checked:border-brand-gold peer-checked:bg-brand-beige/60 text-center transition">
+                                    <p class="font-extrabold text-xs sm:text-sm text-brand-dark">محفظة إلكترونية</p>
+                                    <p class="text-[11px] text-brand-muted">فودافون كاش / وغيرها</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="bg-brand-beige/70 p-3.5 rounded-xl border border-brand-gold/30 text-xs space-y-2">
+                            <p class="font-bold text-brand-dark">بيانات التحويل لتأكيد الأوردر:</p>
+                            <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-brand-sand">
+                                <p id="payment-target-text" class="font-extrabold text-brand-goldDark text-sm select-all" dir="ltr"></p>
+                                <button type="button" onclick="copyPaymentNumber()" class="px-2.5 py-1 rounded-md bg-brand-dark hover:bg-brand-goldDark text-white text-[11px] font-bold transition flex items-center gap-1 shrink-0">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>نسخ</span>
+                                </button>
+                            </div>
+                            <p class="text-brand-muted text-[11px]">* يتم تحويل 50% لتأكيد الأوردر، والباقي 50% يُدفع عند المعاينة والاستلام.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Price Breakdown -->
+                    <div class="bg-brand-dark text-white p-4 rounded-2xl space-y-2 text-sm">
+                        <div class="flex justify-between text-brand-beige/80">
+                            <span>المجموع الفرعي:</span>
+                            <span id="summary-subtotal">0 ج.م</span>
+                        </div>
+                        <div id="summary-discount-row" class="hidden flex justify-between text-green-400 font-semibold">
+                            <span>قيمة الخصم:</span>
+                            <span id="summary-discount">- 0 ج.م</span>
+                        </div>
+                        <div class="flex justify-between text-brand-beige/80">
+                            <span>مصاريف الشحن (<span id="summary-gov-name">القاهرة</span>):</span>
+                            <span id="summary-shipping">0 ج.م</span>
+                        </div>
+                        <div class="flex justify-between font-extrabold text-base pt-2 border-t border-white/15">
+                            <span>الإجمالي الكلي:</span>
+                            <span id="summary-total" class="text-brand-goldLight">0 ج.م</span>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-brand-gold/40 bg-white/10 p-3 rounded-xl space-y-1.5">
+                            <div class="flex justify-between items-center text-brand-goldLight font-extrabold">
+                                <span>المطلوب الآن لتأكيد الأوردر (50%):</span>
+                                <span id="summary-deposit" class="text-base">0 ج.م</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-brand-beige">
+                                <span>الباقي عند المعاينة والاستلام (50%):</span>
+                                <span id="summary-cod" class="font-bold">0 ج.م</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cart-footer-action" class="hidden p-4 bg-white border-t border-brand-sand">
+                <button onclick="confirmOrderViaWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>تأكيد الأوردر على واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: STORE POLICY MODAL                                           -->
+    <!-- ===================================================================== -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-brand-gold/40 fade-enter space-y-5">
+            <div class="flex items-center justify-between border-b border-brand-sand pb-4">
+                <h3 class="text-xl font-extrabold text-brand-dark flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-brand-goldDark"></i>
+                    <span>سياسة متجر عين | 3een</span>
+                </h3>
+                <button onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-brand-beige flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-brand-dark/90 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-2xl bg-brand-cream border border-brand-sand">
+                    <p class="font-bold text-brand-goldDark mb-1">1. سياسة تأكيد الأوردر والدفع (50%):</p>
+                    <p>يتم تأكيد جميع الأوردرات عن طريق دفع <strong>50% من إجمالي قيمة الأوردر</strong> عبر إنستا باي (InstaPay) أو المحفظة الإلكترونية، ويتم سداد الـ <strong>50% المتبقية عند المعاينة والاستلام</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-brand-cream border border-brand-sand">
+                    <p class="font-bold text-brand-goldDark mb-1">2. نطاق الشحن والتوصيل:</p>
+                    <p>الشحن متاح حالياً داخل محافظتي <strong>القاهرة والجيزة فقط</strong> خلال 2 إلى 4 أيام عمل.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-brand-cream border border-brand-sand">
+                    <p class="font-bold text-brand-goldDark mb-1">3. المعاينة والاستبدال:</p>
+                    <p>يحق للعميل معاينة المنتجات بالكامل أمام مندوب الشحن قبل دفع باقي المبلغ. في حالة وجود أي عيب صناعة يتم الاستبدال مجاناً بالكامل.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-brand-cream border border-brand-sand">
+                    <p class="font-bold text-brand-goldDark mb-1">4. أكواد الخصم:</p>
+                    <p>أكواد الخصم الترويجية صالحة للاستخدام مرة واحدة فقط لكل عميل ولا يمكن إعادة استخدام نفس الكود مرة أخرى.</p>
+                </div>
+            </div>
+            <button onclick="closePolicyModal()" class="w-full bg-brand-dark text-white font-bold py-3 rounded-xl">فهمت ذلك</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: OWNER ADMIN PANEL (إدارة المنتجات والصور والأسعار والأكواد)   -->
+    <!-- ===================================================================== -->
+    <div id="owner-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border-2 border-brand-gold fade-enter my-auto space-y-5">
+            <div class="flex items-center justify-between border-b border-brand-sand pb-4">
+                <div>
+                    <span class="text-xs font-bold text-brand-goldDark">OWNER CONTROL PANEL</span>
+                    <h3 class="text-xl font-extrabold text-brand-dark">لوحة تحكم الأونر — عين | 3een</h3>
+                </div>
+                <button onclick="closeOwnerModal()" class="w-9 h-9 rounded-full bg-brand-beige flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Login View -->
+            <div id="owner-login-view" class="space-y-4 py-4">
+                <p class="text-sm text-brand-muted">أدخل الرمز السري الخاص بالأونر للوصول إلى لوحة التحكم:</p>
+                <input type="password" id="owner-pin-input" placeholder="الرمز السري" class="w-full px-4 py-3 rounded-xl border border-brand-sand focus:border-brand-gold focus:outline-none" />
+                <button onclick="verifyOwnerPin()" class="w-full gold-gradient-bg text-white font-bold py-3.5 rounded-xl">دخول للوحة التحكم</button>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="owner-dashboard-view" class="hidden space-y-5">
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-brand-sand pb-3">
+                    <button onclick="switchOwnerTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-dark text-white">🛍️ إدارة المنتجات والصور</button>
+                    <button onclick="switchOwnerTab('corporate')" id="tab-btn-corporate" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-beige text-brand-dark">🤝 صفقات الشركات</button>
+                    <button onclick="switchOwnerTab('settings')" id="tab-btn-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-beige text-brand-dark">🎟️ الأكواد والشحن</button>
+                </div>
+
+                <!-- TAB 1: PRODUCTS MANAGER -->
+                <div id="owner-tab-products" class="space-y-5 max-h-[65vh] overflow-y-auto pr-1">
+                    <!-- Add / Edit Product Form -->
+                    <div class="bg-brand-cream p-4 rounded-2xl border border-brand-gold/40 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="prod-form-title" class="font-extrabold text-sm text-brand-dark">➕ إضافة منتج جديد أو تعديل منتج حالي</h4>
+                            <button type="button" onclick="resetOwnerProductForm()" class="text-xs text-brand-goldDark underline">إلغاء التعديل / منتج جديد</button>
+                        </div>
+                        <input type="hidden" id="edit-prod-id" />
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">اسم المنتج *</label>
+                                <input type="text" id="op-name" placeholder="مثال: شمعة عود فاخر" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">السعر (ج.م) *</label>
+                                <input type="number" id="op-price" placeholder="350" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">الفرع *</label>
+                                <select id="op-cat" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs font-bold">
+                                    <option value="candles">فرع الشمع</option>
+                                    <option value="diffusers">فرع الفواحات</option>
+                                    <option value="men">إكسسوارات رجالي</option>
+                                    <option value="women">إكسسوارات حريمي</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">ارفع صورتك من الجهاز:</label>
+                                <input type="file" id="op-image-file" accept="image/*" onchange="handleProductImageUpload(event)" class="w-full text-xs bg-white p-1.5 rounded-xl border border-brand-sand" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">أو مسار/رابط الصورة (لـ GitHub: <code dir="ltr">images/1.jpg</code>):</label>
+                                <input type="text" id="op-image-url" placeholder="images/candle1.jpg" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">وصف المنتج:</label>
+                            <textarea id="op-desc" rows="2" placeholder="اكتب وصفاً جذاباً للمنتج..." class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">الروائح المتاحة (افصل بينها بفاصلة):</label>
+                                <input type="text" id="op-scents" placeholder="عود، فانيليا، مسك (أو اتركه فارغاً للإكسسوارات)" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">الألوان المتاحة (افصل بينها بفاصلة):</label>
+                                <input type="text" id="op-colors" placeholder="ذهبي، أبيض، بيج" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="saveOwnerProduct()" class="w-full gold-gradient-bg text-white font-bold py-2.5 rounded-xl text-xs shadow">
+                            حفظ المنتج في المتجر
+                        </button>
+                    </div>
+
+                    <!-- Existing Products List -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-sm text-brand-dark">📦 المنتجات الحالية (اضغط تعديل لتغيير الاسم أو السعر أو الصورة):</h4>
+                            <button type="button" onclick="exportProductsCode()" class="px-3 py-1.5 rounded-lg bg-brand-dark text-brand-goldLight text-[11px] font-bold hover:opacity-90">
+                                <i class="fa-regular fa-copy ml-1"></i> نسخ كود المنتجات لـ GitHub
+                            </button>
+                        </div>
+                        <div id="owner-products-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: CORPORATE DEALS MANAGER -->
+                <div id="owner-tab-corporate" class="hidden space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+                    <div class="bg-brand-cream p-4 rounded-2xl border border-brand-gold/40 space-y-3">
+                        <h4 class="font-extrabold text-sm text-brand-dark">🤝 تعديل صور وعناوين صفقات الشركات</h4>
+                        <input type="hidden" id="edit-corp-id" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="corp-title-input" placeholder="عنوان العرض للشركات" class="px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                            <input type="text" id="corp-sub-input" placeholder="وصف مختصر" class="px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="file" accept="image/*" onchange="handleCorpImageUpload(event)" class="text-xs bg-white p-1.5 rounded-xl border border-brand-sand" />
+                            <input type="text" id="corp-img-url" placeholder="رابط الصورة أو images/corp1.jpg" dir="ltr" class="px-3 py-2 rounded-xl bg-white border border-brand-sand text-xs" />
+                        </div>
+                        <button type="button" onclick="saveCorporateItem()" class="w-full bg-brand-dark text-white font-bold py-2.5 rounded-xl text-xs">حفظ العرض</button>
+                    </div>
+                    <div id="owner-corp-list" class="space-y-2"></div>
+                </div>
+
+                <!-- TAB 3: PROMO CODES & SHIPPING -->
+                <div id="owner-tab-settings" class="hidden space-y-5 max-h-[65vh] overflow-y-auto pr-1">
+                    <div class="bg-brand-cream p-4 rounded-2xl border border-brand-gold/40 space-y-3">
+                        <h4 class="font-extrabold text-sm text-brand-dark">🎟️ إدارة أكواد الخصم (استخدام مرة واحدة فقط)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <input type="text" id="new-promo-code" placeholder="اسم الكود (مثال: 3EEN50)" class="px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm uppercase" />
+                            <input type="number" id="new-promo-percent" min="1" max="100" placeholder="نسبة الخصم % (مثال: 15)" class="px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm" />
+                            <button onclick="addOwnerPromoCode()" class="bg-brand-dark text-white font-bold py-2 px-4 rounded-xl text-xs hover:bg-brand-goldDark transition">+ إضافة كود</button>
+                        </div>
+                        <div id="owner-promo-list" class="space-y-2 pt-2"></div>
+                    </div>
+
+                    <div class="bg-brand-cream p-4 rounded-2xl border border-brand-sand space-y-3">
+                        <h4 class="font-extrabold text-sm text-brand-dark">🚚 تسعيرة الدليفري (القاهرة والجيزة فقط)</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold mb-1">شحن القاهرة (ج.م):</label>
+                                <input type="number" id="owner-ship-cairo" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1">شحن الجيزة (ج.م):</label>
+                                <input type="number" id="owner-ship-giza" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-cream p-4 rounded-2xl border border-brand-sand space-y-3">
+                        <h4 class="font-extrabold text-sm text-brand-dark">💳 بيانات الواتساب والدفع</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold mb-1">رقم الواتساب (بـ 20):</label>
+                                <input type="text" id="owner-wa" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm" dir="ltr" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1">عنوان إنستا باي (InstaPay):</label>
+                                <input type="text" id="owner-instapay" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm" dir="ltr" />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold mb-1">رقم المحفظة الإلكترونية:</label>
+                                <input type="text" id="owner-ewallet" class="w-full px-3 py-2 rounded-xl bg-white border border-brand-sand text-sm" dir="ltr" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="saveOwnerSettings()" class="flex-1 gold-gradient-bg text-white font-bold py-3 rounded-xl shadow">حفظ الإعدادات</button>
+                        <button onclick="resetUsedCodesLog()" class="px-4 py-3 rounded-xl bg-brand-beige text-brand-dark text-xs font-bold hover:bg-brand-sand">تصفير سجل الأكواد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-brand-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-brand-gold flex items-center gap-3 text-sm font-semibold">
+        <i class="fa-solid fa-circle-check text-brand-goldLight text-lg"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN APPLICATION LOGIC                                                -->
+    <!-- ===================================================================== -->
+    <script>
+        let savedConfig = JSON.parse(localStorage.getItem('3een_config')) || {};
+        let APP_CONFIG = {
+            ...DEFAULT_CONFIG,
+            ...savedConfig,
+            ownerPin: DEFAULT_CONFIG.ownerPin,
+            whatsappNumber: DEFAULT_CONFIG.whatsappNumber,
+            instagramUrl: DEFAULT_CONFIG.instagramUrl,
+            tiktokUrl: DEFAULT_CONFIG.tiktokUrl,
+            instapayHandle: DEFAULT_CONFIG.instapayHandle,
+            ewalletNumber: DEFAULT_CONFIG.ewalletNumber
+        };
+        localStorage.setItem('3een_config', JSON.stringify(APP_CONFIG));
+
+        let PRODUCTS = JSON.parse(localStorage.getItem('3een_products')) || DEFAULT_PRODUCTS;
+        let CORPORATE_DEALS = JSON.parse(localStorage.getItem('3een_corporate')) || DEFAULT_CORPORATE_DEALS;
+        let USED_CODES = JSON.parse(localStorage.getItem('3een_used_codes')) || [];
+
+        let cart = [];
+        let activePromo = null;
+        let currentCategory = 'all';
+
+        let selectedProduct = null;
+        let selectedScent = '';
+        let selectedColor = '';
+        let selectedQty = 1;
+
+        const CATEGORY_LABELS = {
+            candles: "فرع الشمع",
+            diffusers: "فرع الفواحات",
+            men: "إكسسوارات رجالي",
+            women: "إكسسوارات حريمي"
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year-span').textContent = new Date().getFullYear();
+            syncContactLinks();
+            renderProducts('all');
+            renderCorporateDeals();
+            updatePaymentInfoDisplay();
+        });
+
+        function syncContactLinks() {
+            const waUrl = `https://wa.me/${APP_CONFIG.whatsappNumber}`;
+            document.getElementById('contact-wa-link').href = waUrl;
+            document.getElementById('footer-wa').href = waUrl;
+            document.getElementById('display-wa-number').textContent = `+${APP_CONFIG.whatsappNumber}`;
+
+            document.getElementById('contact-ig-link').href = APP_CONFIG.instagramUrl;
+            document.getElementById('footer-ig').href = APP_CONFIG.instagramUrl;
+            document.getElementById('contact-tt-link').href = APP_CONFIG.tiktokUrl;
+            document.getElementById('footer-tt').href = APP_CONFIG.tiktokUrl;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // ====================================================================
+        // 1. RENDER PRODUCTS & BRANCH FILTERING
+        // ====================================================================
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-white', 'text-brand-dark', 'border-brand-sand');
+                    btn.classList.add('bg-brand-dark', 'text-white', 'border-brand-gold/30');
+                } else {
+                    btn.classList.add('bg-white', 'text-brand-dark', 'border-brand-sand');
+                    btn.classList.remove('bg-brand-dark', 'text-white', 'border-brand-gold/30');
+                }
+            });
+            renderProducts(cat);
+        }
+
+        function renderProducts(cat) {
+            const grid = document.getElementById('products-grid');
+            const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+
+            grid.innerHTML = filtered.map(prod => `
+                <div onclick="openProductModal('${prod.id}')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden border border-brand-sand/80 hover:border-brand-gold shadow-card hover:shadow-luxury transition duration-300 flex flex-col">
+                    <div class="relative aspect-square bg-brand-beige overflow-hidden">
+                        <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://placehold.co/600x600/F2EBE0/9E7B36?text=3een'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                        <span class="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold text-brand-goldDark shadow-sm">
+                            ${prod.categoryName}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-brand-dark group-hover:text-brand-goldDark transition line-clamp-1">${prod.name}</h3>
+                            <p class="text-xs text-brand-muted mt-1.5 line-clamp-2 leading-relaxed">${prod.description}</p>
+                        </div>
+                        <div class="pt-3 border-t border-brand-sand/60 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-brand-muted block">السعر</span>
+                                <span class="font-extrabold text-lg text-brand-goldDark">${prod.price} ج.م</span>
+                            </div>
+                            <span class="px-4 py-2 rounded-xl bg-brand-beige group-hover:bg-brand-dark group-hover:text-white text-brand-dark text-xs font-bold transition">
+                                اختر التفاصيل
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ====================================================================
+        // 2. RENDER CORPORATE DEALS
+        // ====================================================================
+        function renderCorporateDeals() {
+            const grid = document.getElementById('corporate-grid');
+            grid.innerHTML = CORPORATE_DEALS.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-brand-gold/30 shadow-card hover:shadow-luxury transition flex flex-col">
+                    <div class="aspect-[4/3] bg-brand-beige overflow-hidden relative">
+                        <img src="${item.image}" alt="${item.title}" onerror="this.src='https://placehold.co/600x450/F2EBE0/9E7B36?text=3een+Corporate'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-extrabold text-base text-brand-dark">${item.title}</h3>
+                            <p class="text-xs text-brand-muted mt-1.5">${item.subtitle}</p>
+                        </div>
+                        <button onclick="inquireCorporate('${item.title}')" class="w-full py-3 px-4 rounded-xl bg-brand-beige hover:bg-green-600 text-brand-dark hover:text-white border border-brand-gold/40 font-extrabold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>السعر (تواصل واتساب)</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function inquireCorporate(dealTitle) {
+            const text = `أهلاً براند عين | 3een ✨\nأرغب في الاستفسار عن عروض وأسعار صفقات الشركات بخصوص:\n📌 *${dealTitle}*`;
+            const url = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // ====================================================================
+        // 3. PRODUCT MODAL LOGIC
+        // ====================================================================
+        function openProductModal(prodId) {
+            selectedProduct = PRODUCTS.find(p => p.id === prodId);
+            if (!selectedProduct) return;
+
+            selectedScent = selectedProduct.scents[0] || 'قياسي';
+            selectedColor = selectedProduct.colors[0] || 'قياسي';
+            selectedQty = 1;
+
+            document.getElementById('modal-prod-img').src = selectedProduct.image;
+            document.getElementById('modal-prod-cat').textContent = selectedProduct.categoryName;
+            document.getElementById('modal-prod-name').textContent = selectedProduct.name;
+            document.getElementById('modal-prod-price').textContent = `${selectedProduct.price} ج.م`;
+            document.getElementById('modal-prod-desc').textContent = selectedProduct.description;
+            document.getElementById('modal-qty-val').textContent = selectedQty;
+
+            const scentWrapper = document.getElementById('modal-scent-wrapper');
+            if (selectedProduct.scents.length === 1 && selectedProduct.scents[0].includes('بدون رائحة')) {
+                scentWrapper.classList.add('hidden');
+            } else {
+                scentWrapper.classList.remove('hidden');
+            }
+
+            renderModalOptions();
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function renderModalOptions() {
+            const scentsEl = document.getElementById('modal-scents-list');
+            scentsEl.innerHTML = selectedProduct.scents.map(scent => `
+                <button type="button" onclick="selectModalScent('${scent}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${selectedScent === scent ? 'bg-brand-dark text-white border-brand-dark' : 'bg-brand-cream text-brand-dark border-brand-sand hover:border-brand-gold'}">
+                    ${scent}
+                </button>
+            `).join('');
+
+            const colorsEl = document.getElementById('modal-colors-list');
+            colorsEl.innerHTML = selectedProduct.colors.map(color => `
+                <button type="button" onclick="selectModalColor('${color}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${selectedColor === color ? 'bg-brand-goldDark text-white border-brand-goldDark' : 'bg-brand-cream text-brand-dark border-brand-sand hover:border-brand-gold'}">
+                    ${color}
+                </button>
+            `).join('');
+        }
+
+        function selectModalScent(scent) {
+            selectedScent = scent;
+            renderModalOptions();
+        }
+
+        function selectModalColor(color) {
+            selectedColor = color;
+            renderModalOptions();
+        }
+
+        function changeModalQty(delta) {
+            selectedQty = Math.max(1, selectedQty + delta);
+            document.getElementById('modal-qty-val').textContent = selectedQty;
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function confirmAddToCartFromModal() {
+            if (!selectedProduct) return;
+            const key = `${selectedProduct.id}_${selectedScent}_${selectedColor}`;
+            const existing = cart.find(item => item.key === key);
+
+            if (existing) {
+                existing.qty += selectedQty;
+            } else {
+                cart.push({
+                    key,
+                    id: selectedProduct.id,
+                    name: selectedProduct.name,
+                    price: selectedProduct.price,
+                    image: selectedProduct.image,
+                    scent: selectedScent,
+                    color: selectedColor,
+                    qty: selectedQty
+                });
+            }
+
+            updateCartUI();
+            closeProductModal();
+            showToast(`تم إضافة "${selectedProduct.name}" إلى السلة`);
+        }
+
+        // ====================================================================
+        // 4. CART, PROMO CODE, SHIPPING & 50% DEPOSIT CHECKOUT
+        // ====================================================================
+        function openCartDrawer() {
+            updateCartUI();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const inputEl = document.getElementById('promo-input');
+            const feedbackEl = document.getElementById('promo-feedback');
+            const code = inputEl.value.trim().toUpperCase();
+
+            feedbackEl.classList.remove('hidden', 'text-red-600', 'text-green-700');
+
+            if (!code) {
+                feedbackEl.textContent = 'يرجى إدخال كود الخصم أولاً.';
+                feedbackEl.classList.add('text-red-600');
+                return;
+            }
+
+            if (USED_CODES.includes(code)) {
+                feedbackEl.textContent = 'عذراً، هذا الكود تم استخدامه مسبقاً ولا يمكن استخدامه مرة أخرى.';
+                feedbackEl.classList.add('text-red-600');
+                activePromo = null;
+                updateCartTotals();
+                return;
+            }
+
+            const found = APP_CONFIG.promoCodes.find(c => c.code.toUpperCase() === code);
+            if (!found) {
+                feedbackEl.textContent = 'كود الخصم غير صحيح أو منتهي الصلاحية.';
+                feedbackEl.classList.add('text-red-600');
+                activePromo = null;
+                updateCartTotals();
+                return;
+            }
+
+            activePromo = found;
+            feedbackEl.textContent = `تم تفعيل خصم ${found.discountPercent}% بنجاح! (سيتم إغلاق الكود بعد تأكيد الأوردر).`;
+            feedbackEl.classList.add('text-green-700');
+            updateCartTotals();
+        }
+
+        function updatePaymentInfoDisplay() {
+            const selected = document.querySelector('input[name="payment_method"]:checked').value;
+            const targetEl = document.getElementById('payment-target-text');
+            if (selected.includes('InstaPay')) {
+                targetEl.textContent = `InstaPay: ${APP_CONFIG.instapayHandle}`;
+            } else {
+                targetEl.textContent = `المحفظة الإلكترونية: ${APP_CONFIG.ewalletNumber}`;
+            }
+        }
+
+        function copyPaymentNumber() {
+            const selected = document.querySelector('input[name="payment_method"]:checked').value;
+            const numToCopy = selected.includes('InstaPay') ? APP_CONFIG.instapayHandle : APP_CONFIG.ewalletNumber;
+            const tempInput = document.createElement('input');
+            tempInput.value = numToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ الرقم (${numToCopy}) بنجاح`);
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutSec = document.getElementById('checkout-section');
+            const footerAction = document.getElementById('cart-footer-action');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-brand-beige mx-auto flex items-center justify-center text-brand-goldDark text-2xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="font-bold text-brand-dark">سلة المشتريات فارغة حالياً</p>
+                        <p class="text-xs text-brand-muted">تصفح الفروع وأضف منتجاتك المفضلة من عين | 3een</p>
+                    </div>
+                `;
+                checkoutSec.classList.add('hidden');
+                footerAction.classList.add('hidden');
+                return;
+            }
+
+            checkoutSec.classList.remove('hidden');
+            footerAction.classList.remove('hidden');
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3.5 bg-brand-cream/70 p-3 rounded-2xl border border-brand-sand items-center">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-xs sm:text-sm text-brand-dark truncate">${item.name}</h4>
+                        <p class="text-[11px] text-brand-muted mt-0.5">
+                            ${!item.scent.includes('بدون رائحة') ? `الرائحة: ${item.scent} • ` : ''}اللون: ${item.color}
+                        </p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-extrabold text-xs text-brand-goldDark">${item.price * item.qty} ج.م</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-brand-sand text-xs font-bold">-</button>
+                                <span class="text-xs font-bold">${item.qty}</span>
+                                <button onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-brand-sand text-xs font-bold">+</button>
+                                <button onclick="removeCartItem(${idx})" class="text-red-500 hover:text-red-700 mr-1 text-xs" title="حذف">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateCartTotals();
+        }
+
+        function updateCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const gov = document.getElementById('cust-gov').value;
+            const govLabel = gov === 'cairo' ? 'القاهرة' : 'الجيزة';
+            const shipping = Number(APP_CONFIG.shippingRates[gov] || 0);
+
+            let discountAmount = 0;
+            const discountRow = document.getElementById('summary-discount-row');
+            if (activePromo) {
+                discountAmount = Math.round((subtotal * activePromo.discountPercent) / 100);
+                discountRow.classList.remove('hidden');
+                document.getElementById('summary-discount').textContent = `- ${discountAmount} ج.م (${activePromo.code})`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            const total = Math.max(0, subtotal - discountAmount + shipping);
+            const deposit50 = Math.ceil(total * 0.5);
+            const remaining50 = total - deposit50;
+
+            document.getElementById('summary-subtotal').textContent = `${subtotal} ج.م`;
+            document.getElementById('summary-gov-name').textContent = govLabel;
+            document.getElementById('summary-shipping').textContent = `${shipping} ج.م`;
+            document.getElementById('summary-total').textContent = `${total} ج.م`;
+            document.getElementById('summary-deposit').textContent = `${deposit50} ج.م`;
+            document.getElementById('summary-cod').textContent = `${remaining50} ج.م`;
+
+            return { subtotal, discountAmount, shipping, total, deposit50, remaining50, govLabel };
+        }
+
+        function confirmOrderViaWhatsApp() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+
+            if (!name || !phone || !address) {
+                showToast('يرجى إدخال الاسم ورقم الموبايل والعنوان بالتفصيل');
+                return;
+            }
+
+            const totals = updateCartTotals();
+
+            if (activePromo) {
+                const usedCodeUpper = activePromo.code.toUpperCase();
+                if (!USED_CODES.includes(usedCodeUpper)) {
+                    USED_CODES.push(usedCodeUpper);
+                    localStorage.setItem('3een_used_codes', JSON.stringify(USED_CODES));
+                }
+            }
+
+            const itemsListText = cart.map((item, idx) =>
+                `${idx + 1}. *${item.name}*\n   - العدد: ${item.qty} | السعر: ${item.price * item.qty} ج.م\n   ${!item.scent.includes('بدون رائحة') ? `- الرائحة: ${item.scent}\n   ` : ''}- اللون: ${item.color}`
+            ).join('\n');
+
+            const message =
+`✨ *طلب جديد من متجر عين | 3een* ✨
+━━━━━━━━━━━━━━━━━━
+👤 *بيانات العميل:*
+• الاسم: ${name}
+• الموبايل: ${phone}
+• المحافظة: ${totals.govLabel}
+• العنوان: ${address}
+
+🛍️ *تفاصيل المنتجات:*
+${itemsListText}
+
+💰 *ملخص الحساب:*
+• المجموع الفرعي: ${totals.subtotal} ج.م
+${activePromo ? `• كود الخصم (${activePromo.code} - ${activePromo.discountPercent}%): -${totals.discountAmount} ج.م\n` : ''}• الشحن (${totals.govLabel}): ${totals.shipping} ج.م
+• *الإجمالي الكلي: ${totals.total} ج.م*
+
+💳 *طريقة التأكيد والدفع:*
+• الوسيلة المختارة: ${paymentMethod}
+• *عربون التأكيد المطلوب الآن (50%): ${totals.deposit50} ج.م*
+• *الباقي عند المعاينة والاستلام (50%): ${totals.remaining50} ج.م*
+━━━━━━━━━━━━━━━━━━
+أرجو تأكيد استلام الطلب لإرسال صورة إيصال التحويل.`;
+
+            activePromo = null;
+            document.getElementById('promo-input').value = '';
+            document.getElementById('promo-feedback').classList.add('hidden');
+            updateCartTotals();
+
+            const waUrl = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // ====================================================================
+        // 5. QUICK CONTACT FORM
+        // ====================================================================
+        function sendQuickContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const msg = document.getElementById('contact-msg').value.trim();
+
+            const fullText = `📩 *رسالة تواصل من موقع عين | 3een*\n• الاسم: ${name}\n• الهاتف: ${phone}\n• الرسالة:\n${msg}`;
+            window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ====================================================================
+        // 6. POLICY MODAL & OWNER ADMIN PANEL (FULL PRODUCT & IMAGE MANAGER)
+        // ====================================================================
+        function openPolicyModal() {
+            document.getElementById('policy-modal').classList.remove('hidden');
+        }
+        function closePolicyModal() {
+            document.getElementById('policy-modal').classList.add('hidden');
+        }
+
+        function openOwnerLogin() {
+            document.getElementById('owner-login-view').classList.remove('hidden');
+            document.getElementById('owner-dashboard-view').classList.add('hidden');
+            document.getElementById('owner-pin-input').value = '';
+            document.getElementById('owner-modal').classList.remove('hidden');
+        }
+
+        function closeOwnerModal() {
+            document.getElementById('owner-modal').classList.add('hidden');
+        }
+
+        function verifyOwnerPin() {
+            const pin = document.getElementById('owner-pin-input').value.trim();
+            if (pin === APP_CONFIG.ownerPin) {
+                document.getElementById('owner-login-view').classList.add('hidden');
+                document.getElementById('owner-dashboard-view').classList.remove('hidden');
+                switchOwnerTab('products');
+                populateOwnerDashboard();
+            } else {
+                showToast('الرمز السري غير صحيح!');
+            }
+        }
+
+        function switchOwnerTab(tab) {
+            ['products', 'corporate', 'settings'].forEach(t => {
+                document.getElementById(`owner-tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.classList.add('bg-brand-dark', 'text-white');
+                    btn.classList.remove('bg-brand-beige', 'text-brand-dark');
+                } else {
+                    btn.classList.remove('bg-brand-dark', 'text-white');
+                    btn.classList.add('bg-brand-beige', 'text-brand-dark');
+                }
+            });
+        }
+
+        function populateOwnerDashboard() {
+            document.getElementById('owner-ship-cairo').value = APP_CONFIG.shippingRates.cairo;
+            document.getElementById('owner-ship-giza').value = APP_CONFIG.shippingRates.giza;
+            document.getElementById('owner-wa').value = APP_CONFIG.whatsappNumber;
+            document.getElementById('owner-instapay').value = APP_CONFIG.instapayHandle;
+            document.getElementById('owner-ewallet').value = APP_CONFIG.ewalletNumber;
+            renderOwnerPromoList();
+            renderOwnerProductsList();
+            renderOwnerCorporateList();
+        }
+
+        // --- Owner Product Image Upload (Compresses & Converts to Base64) ---
+        function handleProductImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (dataUrl) => {
+                document.getElementById('op-image-url').value = dataUrl;
+                showToast('تم تحميل الصورة بنجاح! اضغط "حفظ المنتج"');
+            });
+        }
+
+        function handleCorpImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (dataUrl) => {
+                document.getElementById('corp-img-url').value = dataUrl;
+                showToast('تم تحميل صورة العرض بنجاح!');
+            });
+        }
+
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 700;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxSize) {
+                        height *= maxSize / width;
+                        width = maxSize;
+                    } else if (height > maxSize) {
+                        width *= maxSize / height;
+                        height = maxSize;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderOwnerProductsList() {
+            const listEl = document.getElementById('owner-products-list');
+            listEl.innerHTML = PRODUCTS.map(p => `
+                <div class="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-brand-sand text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${p.image}" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-brand-beige" />
+                        <div class="truncate">
+                            <p class="font-bold text-brand-dark truncate">${p.name}</p>
+                            <p class="text-brand-goldDark font-bold">${p.price} ج.م • <span class="text-brand-muted">${p.categoryName}</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editOwnerProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-beige hover:bg-brand-gold hover:text-white font-bold transition">تعديل</button>
+                        <button onclick="deleteOwnerProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white font-bold transition">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editOwnerProduct(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('prod-form-title').textContent = `✏️ تعديل المنتج: ${p.name}`;
+            document.getElementById('op-name').value = p.name;
+            document.getElementById('op-price').value = p.price;
+            document.getElementById('op-cat').value = p.category;
+            document.getElementById('op-image-url').value = p.image;
+            document.getElementById('op-desc').value = p.description;
+            document.getElementById('op-scents').value = p.scents.includes('بدون رائحة (إكسسوار)') ? '' : p.scents.join('، ');
+            document.getElementById('op-colors').value = p.colors.join('، ');
+            document.getElementById('owner-tab-products').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetOwnerProductForm() {
+            document.getElementById('edit-prod-id').value = '';
+            document.getElementById('prod-form-title').textContent = '➕ إضافة منتج جديد أو تعديل منتج حالي';
+            document.getElementById('op-name').value = '';
+            document.getElementById('op-price').value = '';
+            document.getElementById('op-image-url').value = '';
+            document.getElementById('op-image-file').value = '';
+            document.getElementById('op-desc').value = '';
+            document.getElementById('op-scents').value = '';
+            document.getElementById('op-colors').value = '';
+        }
+
+        function saveOwnerProduct() {
+            const editId = document.getElementById('edit-prod-id').value;
+            const name = document.getElementById('op-name').value.trim();
+            const price = Number(document.getElementById('op-price').value);
+            const category = document.getElementById('op-cat').value;
+            const image = document.getElementById('op-image-url').value.trim() || 'https://placehold.co/600x600/F2EBE0/9E7B36?text=3een';
+            const description = document.getElementById('op-desc').value.trim() || 'منتج فاخر من براند عين | 3een.';
+            const scentsRaw = document.getElementById('op-scents').value.trim();
+            const colorsRaw = document.getElementById('op-colors').value.trim();
+
+            if (!name || !price) {
+                showToast('يرجى إدخال اسم المنتج والسعر');
+                return;
+            }
+
+            const scents = scentsRaw
+                ? scentsRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean)
+                : ['بدون رائحة (إكسسوار)'];
+            const colors = colorsRaw
+                ? colorsRaw.split(/[,،]/).map(c => c.trim()).filter(Boolean)
+                : ['قياسي'];
+
+            const prodData = {
+                id: editId || 'prod_' + Date.now(),
+                category,
+                categoryName: CATEGORY_LABELS[category],
+                name,
+                price,
+                image,
+                description,
+                scents,
+                colors
+            };
+
+            if (editId) {
+                const idx = PRODUCTS.findIndex(p => p.id === editId);
+                if (idx !== -1) PRODUCTS[idx] = prodData;
+            } else {
+                PRODUCTS.unshift(prodData);
+            }
+
+            localStorage.setItem('3een_products', JSON.stringify(PRODUCTS));
+            renderProducts(currentCategory);
+            renderOwnerProductsList();
+            resetOwnerProductForm();
+            showToast('تم حفظ المنتج وتحديث المتجر بنجاح!');
+        }
+
+        function deleteOwnerProduct(id) {
+            PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+            localStorage.setItem('3een_products', JSON.stringify(PRODUCTS));
+            renderProducts(currentCategory);
+            renderOwnerProductsList();
+            showToast('تم حذف المنتج');
+        }
+
+        function exportProductsCode() {
+            const codeText = `const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 4)};`;
+            const temp = document.createElement('textarea');
+            temp.value = codeText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ كود المنتجات! الصقه مكان DEFAULT_PRODUCTS في الملف لرفعه على GitHub');
+        }
+
+        // --- Corporate Deals Owner Editor ---
+        function renderOwnerCorporateList() {
+            const listEl = document.getElementById('owner-corp-list');
+            listEl.innerHTML = CORPORATE_DEALS.map(c => `
+                <div class="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-brand-sand text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${c.image}" class="w-11 h-11 rounded-lg object-cover shrink-0" />
+                        <p class="font-bold text-brand-dark truncate">${c.title}</p>
+                    </div>
+                    <button onclick="editCorpItem('${c.id}')" class="px-3 py-1.5 rounded-lg bg-brand-beige hover:bg-brand-gold hover:text-white font-bold shrink-0">تعديل</button>
+                </div>
+            `).join('');
+        }
+
+        function editCorpItem(id) {
+            const item = CORPORATE_DEALS.find(c => c.id === id);
+            if (!item) return;
+            document.getElementById('edit-corp-id').value = item.id;
+            document.getElementById('corp-title-input').value = item.title;
+            document.getElementById('corp-sub-input').value = item.subtitle;
+            document.getElementById('corp-img-url').value = item.image;
+        }
+
+        function saveCorporateItem() {
+            const id = document.getElementById('edit-corp-id').value;
+            const title = document.getElementById('corp-title-input').value.trim();
+            const subtitle = document.getElementById('corp-sub-input').value.trim();
+            const image = document.getElementById('corp-img-url').value.trim();
+            if (!title) return;
+
+            if (id) {
+                const idx = CORPORATE_DEALS.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    CORPORATE_DEALS[idx] = { ...CORPORATE_DEALS[idx], title, subtitle, image: image || CORPORATE_DEALS[idx].image };
+                }
+            } else {
+                CORPORATE_DEALS.push({ id: 'corp_' + Date.now(), title, subtitle, image: image || 'https://placehold.co/600x450/F2EBE0/9E7B36?text=3een' });
+            }
+            localStorage.setItem('3een_corporate', JSON.stringify(CORPORATE_DEALS));
+            renderCorporateDeals();
+            renderOwnerCorporateList();
+            document.getElementById('edit-corp-id').value = '';
+            document.getElementById('corp-title-input').value = '';
+            document.getElementById('corp-sub-input').value = '';
+            document.getElementById('corp-img-url').value = '';
+            showToast('تم تحديث قسم صفقات الشركات!');
+        }
+
+        // --- Promo Codes & Settings ---
+        function renderOwnerPromoList() {
+            const listEl = document.getElementById('owner-promo-list');
+            if (APP_CONFIG.promoCodes.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-brand-muted">لا توجد أكواد خصم مضافة حالياً.</p>`;
+                return;
+            }
+            listEl.innerHTML = APP_CONFIG.promoCodes.map((c, idx) => {
+                const isUsed = USED_CODES.includes(c.code.toUpperCase());
+                return `
+                    <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-brand-sand text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-brand-dark">${c.code}</span>
+                            <span class="px-2 py-0.5 rounded bg-brand-beige text-brand-goldDark font-bold">خصم ${c.discountPercent}%</span>
+                            <span class="px-2 py-0.5 rounded ${isUsed ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'} font-bold">
+                                ${isUsed ? 'مُستخدم (مُغلق)' : 'متاح للاستخدام'}
+                            </span>
+                        </div>
+                        <button onclick="deleteOwnerPromoCode(${idx})" class="text-red-500 hover:text-red-700 font-bold">حذف</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addOwnerPromoCode() {
+            const codeInput = document.getElementById('new-promo-code');
+            const percentInput = document.getElementById('new-promo-percent');
+            const code = codeInput.value.trim().toUpperCase();
+            const percent = Number(percentInput.value);
+
+            if (!code || !percent || percent < 1 || percent > 100) {
+                showToast('أدخل اسم الكود ونسبة خصم صحيحة (1 - 100%)');
+                return;
+            }
+
+            USED_CODES = USED_CODES.filter(u => u !== code);
+            localStorage.setItem('3een_used_codes', JSON.stringify(USED_CODES));
+
+            APP_CONFIG.promoCodes = APP_CONFIG.promoCodes.filter(c => c.code.toUpperCase() !== code);
+            APP_CONFIG.promoCodes.push({ code, discountPercent: percent });
+            localStorage.setItem('3een_config', JSON.stringify(APP_CONFIG));
+
+            codeInput.value = '';
+            percentInput.value = '';
+            renderOwnerPromoList();
+            showToast(`تمت إضافة كود الخصم ${code} بنجاح`);
+        }
+
+        function deleteOwnerPromoCode(idx) {
+            APP_CONFIG.promoCodes.splice(idx, 1);
+            localStorage.setItem('3een_config', JSON.stringify(APP_CONFIG));
+            renderOwnerPromoList();
+        }
+
+        function saveOwnerSettings() {
+            APP_CONFIG.shippingRates.cairo = Number(document.getElementById('owner-ship-cairo').value) || 0;
+            APP_CONFIG.shippingRates.giza = Number(document.getElementById('owner-ship-giza').value) || 0;
+            APP_CONFIG.whatsappNumber = document.getElementById('owner-wa').value.trim() || APP_CONFIG.whatsappNumber;
+            APP_CONFIG.instapayHandle = document.getElementById('owner-instapay').value.trim() || APP_CONFIG.instapayHandle;
+            APP_CONFIG.ewalletNumber = document.getElementById('owner-ewallet').value.trim() || APP_CONFIG.ewalletNumber;
+
+            localStorage.setItem('3een_config', JSON.stringify(APP_CONFIG));
+            syncContactLinks();
+            updatePaymentInfoDisplay();
+            updateCartTotals();
+            showToast('تم حفظ جميع إعدادات الأونر بنجاح!');
+            closeOwnerModal();
+        }
+
+        function resetUsedCodesLog() {
+            USED_CODES = [];
+            localStorage.setItem('3een_used_codes', JSON.stringify(USED_CODES));
+            renderOwnerPromoList();
+            showToast('تم تصفير سجل الأكواد المستخدمة');
+        }
+    </script>
+</body>
+</html>
